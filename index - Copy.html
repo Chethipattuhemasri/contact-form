@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Form</title>
+</head>
+<body>
+
+<h2>Contact Us</h2>
+
+<form id="contactForm">
+<input type="text" id="name" placeholder="Name" required><br><br>
+<input type="email" id="email" placeholder="Email" required><br><br>
+<textarea id="message" placeholder="Message" required></textarea><br><br>
+<button type="submit">Send</button>
+</form>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+e.preventDefault();
+
+const data = {
+name: document.getElementById("name").value,
+email: document.getElementById("email").value,
+message: document.getElementById("message").value
+};
+
+fetch("http://localhost:3000/contact", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify(data)
+})
+.then(res => res.json())
+.then(() => alert("Message Sent"));
+});
+</script>
+
+</body>
+</html>
